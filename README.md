@@ -262,3 +262,7 @@ ln -s "$(pwd)" ~/.codex/skills/tailwind-design-system
 ```
 
 Restart the agent; it is matched automatically by the skill's `description` (skill name: `tailwind-design-system`). / エージェント再起動後、`description` に基づき自動マッチします。
+
+## ライセンス
+
+[MIT](LICENSE) © 2026 torifo
