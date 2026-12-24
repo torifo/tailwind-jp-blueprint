@@ -22,6 +22,7 @@ export default {
       // 2. セマンティック・カラー（標準化の核）
       // global.css 等で定義したCSS変数を呼び出す形式
       colors: {
+        // 塗り・線・図形に使う色。文字には content の色を使う
         brand: {
           primary: 'var(--color-primary)',   // メインカラー
           secondary: 'var(--color-secondary)', // 補助色
@@ -36,6 +37,8 @@ export default {
           main: 'var(--color-text-main)',    // メイン文字色（Ink）
           muted: 'var(--color-text-muted)',  // 補助文字色（Mute）
           inverse: 'var(--color-text-inverse)', // 反転文字色
+          brand: 'var(--color-text-brand)',   // 文字にするときのメインカラー
+          accent: 'var(--color-text-accent)', // 文字にするときのアクセント
         },
       },
 
@@ -52,17 +55,17 @@ export default {
         display: ['"YourCustomFont"', 'cursive'], 
       },
 
-      // 4. モダンデザインの微調整
+      // 4. モダンデザインの微調整（強さは global.css で、ライト／ダークごとに決める）
       boxShadow: {
-        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-        'elevated': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        'soft': 'var(--shadow-soft)',
+        'elevated': 'var(--shadow-elevated)',
       },
 
       // 5. アニメーション（標準的な動きを登録）
       animation: {
         'fade-in': 'fade-in 0.3s ease-out',
         'slide-up': 'slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-        'blob': 'blob 7s infinite', // あなたのこだわり
+        'blob': 'blob 7s infinite', // 背景用。角の丸みがゆっくり変わる
       },
       keyframes: {
         'fade-in': {
@@ -74,7 +77,10 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'blob': {
-           // ...前述のblob設定をここに
+          '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+          '25%': { borderRadius: '40% 60% 60% 40% / 30% 60% 40% 70%' },
+          '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+          '75%': { borderRadius: '50% 40% 50% 60% / 60% 40% 60% 40%' },
         },
       },
     },

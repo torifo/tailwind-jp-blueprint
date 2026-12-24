@@ -1,43 +1,96 @@
-/* @tailwind base;
-@tailwind components;
-@tailwind utilities; */
+/* 新しく作るときは、使っている Tailwind の版に合う行だけを、このコメントの外に出す
+   （読み込みの行がもうある CSS に足すときは、このままでよい）
+
+   v3:
+   @tailwind base;
+   @tailwind components;
+   @tailwind utilities;
+
+   v4（@config には、この CSS から見た tailwind.config.js の場所を書く）:
+   @import "tailwindcss";
+   @config "./tailwind.config.js";
+*/
+
+:root {
+  color-scheme: light;
+
+  /* ライトモードの標準値 */
+  /* 塗り・線・図形に使う色。文字には下の --color-text-* を使う。
+     白い文字を載せるボタンの塗りには薄い（3.7:1）ので、Blue 600（#2563eb）以上に濃くする */
+  --color-primary: #3b82f6;     /* Blue 500 */
+  --color-secondary: #64748b;   /* Slate 500 */
+  --color-accent: #f59e0b;      /* Amber 500 */
+
+  --color-bg-base: #ffffff;
+  --color-bg-sunken: #f8fafc;
+  --color-bg-elevated: #ffffff;
+
+  /* 文字に使う色。inverse を除き、上の 3 つの背景のどれに載せても 4.5:1 以上 */
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+  --color-text-brand: #2563eb;  /* Blue 600 */
+  --color-text-accent: #b45309; /* Amber 700 */
+
+  --shadow-soft: 0 4px 20px -2px rgb(0 0 0 / 0.05);
+  --shadow-elevated:
+    0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 10px 10px -5px rgb(0 0 0 / 0.04);
+}
+
+/* @layer base の中には入れない。v3 では、画面のコードに dark の字が無いと、この束ごと消える */
+.dark {
+  color-scheme: dark;
+
+  /* ダークモードの標準値（反転させる） */
+  --color-bg-base: #0f172a;
+  --color-bg-sunken: #020617;
+  --color-bg-elevated: #1e293b;
+
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-text-brand: #60a5fa;  /* Blue 400 */
+  --color-text-accent: #f59e0b; /* Amber 500 */
+
+  --shadow-soft: 0 4px 20px -2px rgb(0 0 0 / 0.4);
+  --shadow-elevated:
+    0 20px 25px -5px rgb(0 0 0 / 0.6),
+    0 10px 10px -5px rgb(0 0 0 / 0.3);
+}
 
 @layer base {
-  :root {
-    /* ライトモードの標準値 */
-    --color-primary: #3b82f6;     /* Blue 500 */
-    --color-secondary: #64748b;   /* Slate 500 */
-    --color-accent: #f59e0b;      /* Amber 500 */
-
-    --color-bg-base: #ffffff;
-    --color-bg-sunken: #f8fafc;
-    --color-bg-elevated: #ffffff;
-
-    --color-text-main: #0f172a;
-    --color-text-muted: #64748b;
-    --color-text-inverse: #ffffff;
-  }
-
-  .dark {
-    /* ダークモードの標準値（反転させる） */
-    --color-bg-base: #0f172a;
-    --color-bg-sunken: #020617;
-    --color-text-main: #f8fafc;
-    --color-text-muted: #94a3b8;
-  }
-
   html {
     /* 日本語の禁則処理を適切に行う（句読点を行頭に置かない） */
     line-break: strict;
-    /* 英単語が混ざっても適切な位置で折り返す */
-    overflow-wrap: anywhere;
+    /* 1 行に入らない長い語だけを折る。
+       anywhere にすると、横に並べたボタンや見出しまで 1 文字ずつ折れる */
+    overflow-wrap: break-word;
     /* テキストのレンダリングを最適化 */
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   p {
-    /* 自然な改行（モダンブラウザ向け） */
+    /* 自然な改行（最後の行に 1〜2 文字だけ残さない。モダンブラウザ向け） */
     word-break: normal;
+    text-wrap: pretty;
+  }
+
+  /* キーボードで選んだ所の枠 */
+  :focus-visible {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: 3px;
+  }
+
+  /* 動きを減らす設定では、くり返す動きを止め、中身をすぐに見せる */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

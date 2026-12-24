@@ -3,67 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tailwind Design System — Reference</title>
+  <title>Tailwind Design System — 標準化の見本帳</title>
+  <meta name="description" content="Tailwind CSS で、画面全体でそろえる色・文字・影・動きの最小限の決まりと、あえて形式化しない領域を分けた見本帳。コピーして使える設定ファイルつき。">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://torifo.github.io/tailwind-jp-blueprint/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M7 8h18v4.5h-6.5V25h-5V12.5H7z' fill='%23f8fafc'/%3E%3Ccircle cx='24.5' cy='22.5' r='3' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tailwind Design System — 標準化の見本帳">
+  <meta property="og:description" content="画面全体でそろえる色・文字・影・動きの最小限の決まりと、あえて形式化しない領域を分けた見本帳。">
+  <meta property="og:url" content="https://torifo.github.io/tailwind-jp-blueprint/">
+  <meta property="og:image" content="https://torifo.github.io/tailwind-jp-blueprint/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tailwind Design System — 標準化の見本帳">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 書体の返事が遅くても頁が白いまま待たないように、読み込めてから当てる -->
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter&family=JetBrains+Mono&family=Noto+Sans+JP:wght@400;700&family=Syne:wght@700;800&display=swap">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter&family=JetBrains+Mono&family=Noto+Sans+JP:wght@400;700&family=Syne:wght@700;800&display=swap">
+    <style>.theme-btn { display: none !important; }</style>
+  </noscript>
+  <!-- 色・影の変数、禁則、選んだ所の枠、動きを減らす設定は、配っているテンプレートそのものを読み込む -->
+  <link rel="stylesheet" href="example/global.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ===== DESIGN SYSTEM VARIABLES (mirrors global.css + config.js) ===== */
     :root {
-      --color-primary:   #3b82f6;
-      --color-secondary: #64748b;
-      --color-accent:    #f59e0b;
-
-      --color-bg-base:     #ffffff;
-      --color-bg-sunken:   #f8fafc;
-      --color-bg-elevated: #ffffff;
-
-      --color-text-main:    #0f172a;
-      --color-text-muted:   #64748b;
-      --color-text-inverse: #ffffff;
-
-      --shadow-soft:     0 4px 20px -2px rgba(0,0,0,0.05);
-      --shadow-elevated: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-
       --max-w: 880px;
+      --pad: 2rem;
+      --line: rgb(148 163 184 / 0.28);
+      --mono: 'Fira Code', 'Noto Sans JP', monospace;
+      --display: 'Syne', 'Noto Sans JP', sans-serif;
     }
 
-    html.dark {
-      --color-bg-base:     #0f172a;
-      --color-bg-sunken:   #020617;
-      --color-bg-elevated: #1e293b;
-      --color-text-main:   #f8fafc;
-      --color-text-muted:  #94a3b8;
-      --shadow-soft:       0 4px 20px -2px rgba(0,0,0,0.4);
-      --shadow-elevated:   0 20px 25px -5px rgba(0,0,0,0.6), 0 10px 10px -5px rgba(0,0,0,0.3);
-    }
-
-    html {
-      line-break: strict;
-      overflow-wrap: anywhere;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
+    html { scroll-padding-top: 84px; }
 
     body {
       font-family: 'Noto Sans JP', sans-serif;
+      font-variant-ligatures: none; /* --color-… や <!-- の記号を、つなげずそのまま見せる */
       background: var(--color-bg-base);
       color: var(--color-text-main);
       line-height: 1.7;
+      text-wrap: pretty; /* 最後の行に 1〜2 文字だけ残さない */
       transition: background 0.35s, color 0.35s;
     }
 
-    p { word-break: normal; }
+    p, td, li { word-break: keep-all; overflow-wrap: anywhere; } /* 折れるのは句読点と <wbr> の所だけ */
+    code { font-family: var(--mono); font-size: 0.92em; }
+    p code, td code { white-space: nowrap; }
+    .key { color: var(--color-text-accent); }
 
-    .f-display { font-family: 'Syne', sans-serif; }
-    .f-mono    { font-family: 'Fira Code', monospace; }
+    /* 見出しを語のまとまりで折る */
+    .ph { display: inline-block; }
+
+    .ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .skip {
+      position: fixed;
+      top: 0.6rem;
+      left: 0.75rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 1.1rem;
+      border-radius: 999px;
+      background: var(--color-text-main);
+      color: var(--color-bg-base);
+      font-size: 0.875rem;
+      text-decoration: none;
+      translate: 0 -80px;
+      transition: translate 0.2s;
+    }
+    .skip:focus-visible { translate: 0 0; }
 
     /* ===== LAYOUT ===== */
     .wrap {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 var(--pad);
     }
 
     /* ===== HEADER ===== */
@@ -71,8 +91,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(148,163,184,0.1);
-      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0.6rem 0;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       background: color-mix(in srgb, var(--color-bg-base) 88%, transparent);
@@ -82,18 +102,20 @@
     .header-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 var(--pad);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
     }
 
     .logo {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--display);
       font-weight: 800;
       font-size: 0.8rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      white-space: nowrap;
       color: var(--color-text-main);
       display: flex;
       align-items: center;
@@ -111,20 +133,43 @@
     .theme-btn {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      justify-content: center;
+      gap: 0.6rem;
+      min-width: 46px;
+      min-height: 46px;
+      flex-shrink: 0;
       background: var(--color-bg-sunken);
-      border: 1px solid rgba(148,163,184,0.15);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 0.3rem 0.8rem;
+      padding: 0 1.1rem 0 0.7rem;
       cursor: pointer;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-      color: var(--color-text-muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .theme-btn:hover {
+      font-family: inherit;
+      font-size: 0.875rem;
       color: var(--color-text-main);
-      border-color: var(--color-primary);
+      touch-action: manipulation;
+      transition: border-color 0.2s, scale 0.15s;
+    }
+    .theme-btn:active { scale: 0.96; }
+    @media (hover: hover) {
+      .theme-btn:hover { border-color: var(--color-primary); }
+    }
+    html.dark .to-dark, html:not(.dark) .to-light { display: none; }
+
+    /* 太陽と月のコイン。押すと放り上がり、裏返って着地する（動きの手本：UI Moments「Flip Coin」, MIT） */
+    .coin-box { position: relative; width: 26px; height: 26px; perspective: 160px; }
+    .coin, .coin-face { position: absolute; inset: 0; border-radius: 50%; }
+    .coin { transform-style: preserve-3d; transform: rotateY(180deg); }
+    html.dark .coin { transform: none; }
+    .coin-face { display: grid; place-items: center; backface-visibility: hidden; }
+    .coin-sun { background: var(--color-accent); color: #0f172a; }
+    .coin-moon { background: #1e293b; color: #f8fafc; transform: rotateY(180deg); }
+    .coin-shadow {
+      position: absolute;
+      inset: auto 3px -4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgb(0 0 0 / 0.4);
+      filter: blur(1px);
     }
 
     /* ===== HERO ===== */
@@ -155,10 +200,10 @@
     }
 
     .hero-eyebrow {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-      color: var(--color-accent);
-      letter-spacing: 0.18em;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--color-text-accent);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       margin-bottom: 1.5rem;
       display: flex;
@@ -167,10 +212,11 @@
     }
     .hero-eyebrow::before { content: '//'; color: var(--color-text-muted); }
 
+    /* いちばん長い「Tailwind」が、どの幅でも 1 行に入る大きさ */
     .hero-title {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--display);
       font-weight: 800;
-      font-size: clamp(3.2rem, 9vw, 5.8rem);
+      font-size: min(13vw, 5.8rem);
       line-height: 1;
       letter-spacing: -0.02em;
       margin-bottom: 2rem;
@@ -187,22 +233,20 @@
 
     .hero-stats {
       display: flex;
-      gap: 2.5rem;
+      gap: 1.75rem 2.5rem;
       flex-wrap: wrap;
     }
     .stat-num {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--display);
       font-weight: 800;
       font-size: 2.2rem;
       color: var(--color-text-main);
       line-height: 1;
     }
     .stat-lbl {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.65rem;
+      font-size: 0.8rem;
       color: var(--color-text-muted);
-      letter-spacing: 0.05em;
-      margin-top: 0.2rem;
+      margin-top: 0.3rem;
     }
 
     /* ===== DIVIDER ===== */
@@ -219,7 +263,7 @@
     }
 
     .section-ghost {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--display);
       font-weight: 800;
       font-size: 9rem;
       color: var(--color-accent);
@@ -233,37 +277,38 @@
     }
 
     .section-tag {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--color-accent);
+      color: var(--color-text-accent);
       margin-bottom: 0.6rem;
     }
 
     .section-h {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--display);
       font-weight: 700;
-      font-size: 2.1rem;
+      font-size: min(8.4vw, 2.1rem);
+      line-height: 1.5;
       color: var(--color-text-main);
       margin-bottom: 0.6rem;
     }
 
     .section-sub {
       color: var(--color-text-muted);
-      font-size: 0.92rem;
-      max-width: 580px;
+      font-size: 1rem;
+      max-width: 620px;
       margin-bottom: 3.5rem;
       line-height: 1.8;
     }
 
     /* Sub headings */
     .sub-h {
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 1.05rem;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.2rem;
       color: var(--color-text-main);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -272,72 +317,73 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(to right, rgba(148,163,184,0.15), transparent);
+      background: linear-gradient(to right, var(--line), transparent);
     }
 
     .sub-desc {
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       color: var(--color-text-muted);
       margin-bottom: 1.4rem;
       line-height: 1.75;
     }
+    .sub-desc:has(+ .sub-desc) { margin-bottom: 0.6rem; }
 
     .subsection { margin-bottom: 4rem; }
 
     /* ===== COLOR SWATCHES ===== */
     .color-group-lbl {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
+      font-family: var(--mono);
+      font-size: 0.85rem;
       color: var(--color-text-muted);
       margin-bottom: 0.8rem;
     }
 
     .swatches {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
     }
 
-    .swatch { cursor: default; }
+    .swatch {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      column-gap: 0.75rem;
+      align-items: center;
+    }
 
     .swatch-chip {
-      width: 82px;
-      height: 56px;
+      grid-row: span 3;
+      height: 64px;
       border-radius: 10px;
-      border: 1px solid rgba(148,163,184,0.15);
-      margin-bottom: 0.45rem;
-      transition: transform 0.18s, box-shadow 0.18s;
+      border: 1px solid rgb(148 163 184 / 0.5);
+      transition: translate 0.18s, box-shadow 0.18s;
     }
     .swatch:hover .swatch-chip {
-      transform: translateY(-3px);
+      translate: 0 -3px;
       box-shadow: var(--shadow-elevated);
     }
-    .sw-name { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--color-text-main); line-height: 1.5; }
-    .sw-hex  { font-family: 'Fira Code', monospace; font-size: 0.58rem; color: var(--color-text-muted); }
-    .sw-var  { font-family: 'Fira Code', monospace; font-size: 0.55rem; color: var(--color-accent); opacity: 0.85; }
+    .sw-name { font-family: var(--mono); font-size: 0.85rem; color: var(--color-text-main); line-height: 1.5; }
+    .sw-hex  { font-family: var(--mono); font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.5; }
+    .sw-var  { font-family: var(--mono); font-size: 0.75rem; color: var(--color-text-accent); line-height: 1.5; }
 
     /* Dark/Light comparison */
     .theme-cmp {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: rgba(148,163,184,0.1);
       border-radius: 14px;
       overflow: hidden;
       margin-top: 1.75rem;
-      border: 1px solid rgba(148,163,184,0.08);
+      border: 1px solid var(--line);
     }
     .tp { padding: 1.5rem; }
     .tp.lp { background: #ffffff; }
     .tp.dp { background: #0f172a; }
     .tp-label {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
       margin-bottom: 0.9rem;
     }
     .lp .tp-label { color: #64748b; }
@@ -345,20 +391,21 @@
 
     .tp-rows { display: flex; flex-direction: column; gap: 0.4rem; }
     .tp-bar {
-      height: 26px;
-      border-radius: 5px;
+      min-height: 32px;
+      border: 1px solid rgb(100 116 139 / 0.35);
+      border-radius: 6px;
       display: flex;
       align-items: center;
-      padding: 0 0.6rem;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.6rem;
+      padding: 0 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
     }
 
     /* ===== FONT STACKS ===== */
     .font-block {
       background: var(--color-bg-sunken);
-      border: 1px solid rgba(148,163,184,0.08);
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
       overflow: hidden;
       margin-bottom: 0.9rem;
     }
@@ -367,12 +414,12 @@
       justify-content: space-between;
       align-items: center;
       padding: 0.65rem 1.2rem;
-      border-bottom: 1px solid rgba(148,163,184,0.08);
+      border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.15rem 0.75rem;
     }
-    .font-key   { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--color-accent); }
-    .font-stack { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--color-text-muted); }
+    .font-key   { font-family: var(--mono); font-size: 0.85rem; color: var(--color-text-accent); }
+    .font-stack { font-family: var(--mono); font-size: 0.75rem; color: var(--color-text-muted); }
     .font-preview { padding: 1.25rem 1.2rem; }
 
     .fp-sans {
@@ -381,8 +428,9 @@
       line-height: 1.5;
       color: var(--color-text-main);
     }
+    .fp-sans span { font-size: 1rem; color: var(--color-text-muted); }
     .fp-mono {
-      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
       font-size: 1.1rem;
       color: var(--color-text-main);
     }
@@ -401,36 +449,34 @@
     .shadow-card {
       background: var(--color-bg-elevated);
       border-radius: 14px;
-      padding: 2rem;
-      transition: transform 0.2s;
-      border: 1px solid rgba(148,163,184,0.06);
+      padding: 1.6rem;
+      transition: translate 0.2s;
+      border: 1px solid var(--line);
     }
-    .shadow-card:hover { transform: translateY(-4px); }
-    .shadow-card.s-soft     { box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05); }
-    .shadow-card.s-elevated { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); }
-    html.dark .shadow-card.s-soft     { box-shadow: 0 4px 20px -2px rgba(0,0,0,0.4); }
-    html.dark .shadow-card.s-elevated { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.6), 0 10px 10px -5px rgba(0,0,0,0.3); }
+    .shadow-card:hover { translate: 0 -4px; }
+    .shadow-card.s-soft     { box-shadow: var(--shadow-soft); }
+    .shadow-card.s-elevated { box-shadow: var(--shadow-elevated); }
 
-    .sh-tag  { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--color-accent); margin-bottom: 0.4rem; }
-    .sh-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--color-text-main); margin-bottom: 0.3rem; }
-    .sh-val  { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--color-text-muted); line-height: 1.7; }
-    .sh-note { margin-top: 0.75rem; font-size: 0.78rem; color: var(--color-text-muted); }
+    .sh-tag  { font-family: var(--mono); font-size: 0.85rem; color: var(--color-text-accent); margin-bottom: 0.4rem; }
+    .sh-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--color-text-main); margin-bottom: 0.3rem; }
+    .sh-val  { font-family: var(--mono); font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.7; white-space: pre-line; }
+    .sh-note { margin-top: 0.75rem; font-size: 0.9rem; color: var(--color-text-muted); }
 
     /* ===== ANIMATIONS ===== */
-    @keyframes fade-in {
-      0%   { opacity: 0; }
-      100% { opacity: 1; }
+    /* 見本は、登録した動き（0.3 秒・0.4 秒）を 1 回見せては止まり、2 秒ごとにくり返す */
+    @keyframes demo-fade {
+      0%, 10%   { opacity: 0; }
+      25%, 100% { opacity: 1; }
     }
-    @keyframes slide-up {
-      0%   { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @keyframes demo-slide {
+      0%, 10%   { opacity: 0; transform: translateY(10px); }
+      30%, 100% { opacity: 1; transform: translateY(0); }
     }
     @keyframes blob {
-      0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-      25%  { border-radius: 40% 60% 60% 40% / 30% 60% 40% 70%; }
-      50%  { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-      75%  { border-radius: 50% 40% 50% 60% / 60% 40% 60% 40%; }
-      100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      25%      { border-radius: 40% 60% 60% 40% / 30% 60% 40% 70%; }
+      50%      { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+      75%      { border-radius: 50% 40% 50% 60% / 60% 40% 60% 40%; }
     }
 
     .anim-grid {
@@ -440,9 +486,9 @@
     }
     .anim-card {
       background: var(--color-bg-elevated);
-      border: 1px solid rgba(148,163,184,0.08);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1.4rem;
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
@@ -450,7 +496,8 @@
     .anim-stage {
       height: 82px;
       background: var(--color-bg-sunken);
-      border-radius: 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -462,25 +509,27 @@
       border-radius: 9px;
       background: var(--color-primary);
     }
-    .el-fade  { animation: fade-in 0.3s ease-out infinite alternate; }
-    .el-slide { animation: slide-up 0.4s cubic-bezier(0.16,1,0.3,1) infinite alternate; }
+    .el-fade  { animation: demo-fade 2s ease-out infinite; }
+    .el-slide { animation: demo-slide 2s cubic-bezier(0.16, 1, 0.3, 1) -1s infinite; }
     .el-blob {
       width: 58px;
       height: 58px;
-      border-radius: 50%;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
       background: var(--color-primary);
       opacity: 0.8;
       animation: blob 7s infinite;
     }
-    .anim-name   { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.2rem; }
-    .anim-timing { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--color-text-muted); }
+    .anim-name   { font-family: var(--mono); font-size: 0.85rem; color: var(--color-text-accent); margin-bottom: 0.2rem; }
+    .anim-timing { font-family: var(--mono); font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.6; overflow-wrap: anywhere; }
+    .only-calm { display: none; }
+    @media (prefers-reduced-motion: reduce) { .only-calm { display: inline; } }
 
     /* ===== BREAKPOINTS ===== */
     .bp-box {
       background: var(--color-bg-sunken);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 2rem;
-      overflow-x: auto;
+      padding: 1.6rem;
     }
     .bp-ruler {
       display: flex;
@@ -509,45 +558,46 @@
       gap: 3px;
       text-align: center;
     }
-    .bp-nm { font-family: 'Fira Code', monospace; font-size: 0.72rem; font-weight: 500; color: var(--color-accent); display: block; }
-    .bp-px { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--color-text-muted); }
+    .bp-nm { font-family: var(--mono); font-size: 0.85rem; font-weight: 500; color: var(--color-text-accent); display: block; }
+    .bp-px { font-family: var(--mono); font-size: 0.75rem; color: var(--color-text-muted); }
 
     /* ===== CODE BLOCK ===== */
     .code {
       background: #020617;
-      border: 1px solid rgba(148,163,184,0.06);
-      border-left: 2px solid var(--color-accent);
-      border-radius: 0 10px 10px 0;
-      padding: 1rem 1.25rem;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.75rem;
-      line-height: 1.85;
-      overflow-x: auto;
-      color: #94a3b8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      line-height: 1.8;
+      color: #e2e8f0;
       margin-top: 0.75rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
-    .t-cmt  { color: #475569; }
+    .code code { font-size: 0.8125rem; }
+    .t-cmt  { color: #94a3b8; }
     .t-str  { color: #86efac; }
     .t-cls  { color: #f59e0b; }
     .t-prop { color: #93c5fd; }
 
     /* ===== UNFORMALIZED SECTION ===== */
     .unfm-wrap {
-      background: color-mix(in srgb, var(--color-bg-sunken) 60%, transparent);
-      border: 1px solid rgba(245,158,11,0.1);
-      border-radius: 16px;
+      background: var(--color-bg-sunken);
+      border: 1px solid rgb(245 158 11 / 0.3);
+      border-radius: 14px;
       padding: 2.5rem;
       position: relative;
+      isolation: isolate;
       overflow: hidden;
     }
     .unfm-wrap::before {
       content: '';
       position: absolute;
       inset: 0;
+      z-index: -1;
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(245,158,11,0.025) 0px,
-        rgba(245,158,11,0.025) 1px,
+        rgba(245,158,11,0.05) 0px,
+        rgba(245,158,11,0.05) 1px,
         transparent 1px,
         transparent 14px
       );
@@ -557,29 +607,30 @@
     .unfm-item { margin-bottom: 3rem; }
     .unfm-item:last-child { margin-bottom: 0; }
 
-    .unfm-h {
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--color-text-main);
-      margin-bottom: 0.45rem;
+    .unfm-head {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.35rem 0.6rem;
       flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .unfm-h {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-text-main);
     }
     .badge {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.58rem;
-      padding: 0.12rem 0.45rem;
-      border-radius: 4px;
-      background: rgba(245,158,11,0.15);
-      color: var(--color-accent);
-      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid rgb(245 158 11 / 0.35);
+      background: rgb(245 158 11 / 0.06);
+      color: var(--color-text-accent);
     }
 
     .unfm-text {
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       color: var(--color-text-muted);
       line-height: 1.78;
       margin-bottom: 0.6rem;
@@ -590,40 +641,34 @@
     .t-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.83rem;
+      font-size: 0.9rem;
       margin-top: 1rem;
     }
-    .t-table th {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-text-muted);
+    .t-table th, .t-table td {
       padding: 0.7rem 1rem;
       text-align: left;
-      border-bottom: 1px solid rgba(148,163,184,0.1);
-    }
-    .t-table td {
-      padding: 0.7rem 1rem;
-      border-bottom: 1px solid rgba(148,163,184,0.04);
       vertical-align: top;
-      color: var(--color-text-main);
       line-height: 1.65;
+      border-bottom: 1px solid var(--line);
     }
-    .t-table tr:last-child td { border-bottom: none; }
-    .t-table td:first-child { font-family: 'Syne', sans-serif; font-weight: 600; white-space: nowrap; }
+    .t-table thead th { font-size: 0.8rem; font-weight: 400; color: var(--color-text-muted); }
+    .t-table tbody th { font-weight: 700; white-space: nowrap; }
+    .t-table tr:last-child > * { border-bottom: none; }
 
     /* ===== CALLOUT ===== */
     .callout {
       margin-top: 1.2rem;
       padding: 1.2rem 1.4rem;
-      background: rgba(245,158,11,0.07);
-      border-radius: 10px;
-      border-left: 2px solid var(--color-accent);
+      background: rgb(245 158 11 / 0.07);
+      border: 1px solid rgb(245 158 11 / 0.3);
+      border-radius: 14px;
+      display: grid;
+      gap: 0.9rem;
     }
-    .callout p { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.78; }
-    .callout strong.a { color: var(--color-accent); }
-    .callout strong.b { color: var(--color-primary); }
+    .callout p { font-size: 0.95rem; color: var(--color-text-main); line-height: 1.78; }
+    .callout strong { display: block; }
+    .callout strong.a { color: var(--color-text-accent); }
+    .callout strong.b { color: var(--color-text-brand); }
 
     /* ===== MAINTENANCE ===== */
     .mnt-grid {
@@ -632,97 +677,143 @@
       gap: 1.2rem;
     }
     .mnt-card {
+      display: flex; flex-direction: column;
       background: var(--color-bg-elevated);
-      border: 1px solid rgba(148,163,184,0.08);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 1.6rem;
+      padding: 1.3rem;
       transition: border-color 0.2s;
     }
-    .mnt-card:hover { border-color: rgba(59,130,246,0.4); }
+    .mnt-card:hover { border-color: var(--color-primary); }
     .mnt-num {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--display);
       font-weight: 800;
-      font-size: 2.8rem;
-      color: var(--color-accent);
-      opacity: 0.2;
+      font-size: 2.2rem;
+      color: var(--color-text-accent);
       line-height: 1;
       margin-bottom: 0.75rem;
     }
-    .mnt-trigger { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--color-text-main); margin-bottom: 0.4rem; }
-    .mnt-action  { font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.8rem; line-height: 1.65; }
+    .mnt-trigger { font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--color-text-main); margin-bottom: 0.4rem; }
+    .mnt-action  { font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 0.9rem; line-height: 1.7; }
     .mnt-file {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.68rem;
-      color: var(--color-primary);
-      background: rgba(59,130,246,0.1);
+      margin-top: auto; align-self: flex-start; /* 題が 2 行でも、札の高さをそろえる */
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--color-text-brand);
+      background: rgb(59 130 246 / 0.1);
       padding: 0.22rem 0.55rem;
-      border-radius: 5px;
+      border-radius: 6px;
       display: inline-block;
     }
 
     /* ===== FOOTER ===== */
     footer {
-      border-top: 1px solid rgba(148,163,184,0.08);
+      border-top: 1px solid var(--line);
       padding: 3.5rem 0;
       margin-top: 3rem;
     }
     .footer-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
-      flex-wrap: wrap;
+      padding: 0 var(--pad);
     }
-    .fh { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
-    .file-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .fh { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.4rem; }
+    .file-list { list-style: none; }
     .file-list li {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-      color: var(--color-text-main);
+      min-height: 44px;
       display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
+      align-items: center;
+      gap: 0 0.6rem;
       flex-wrap: wrap;
     }
-    .file-list li::before { content: '→'; color: var(--color-accent); font-size: 0.62rem; flex-shrink: 0; }
-    .file-desc { color: var(--color-text-muted); font-size: 0.65rem; }
-    .footer-copy { font-family: 'Fira Code', monospace; font-size: 0.64rem; color: var(--color-text-muted); text-align: right; }
+    .file-list a, .file-list span.file { font-family: var(--mono); font-size: 0.85rem; color: var(--color-text-main); }
+    .file-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--color-text-brand);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.3em;
+      transition: text-decoration-color 0.2s;
+    }
+    .file-list a:active { text-decoration-color: currentColor; }
+    @media (hover: hover) {
+      .file-list a:hover { text-decoration-color: currentColor; }
+    }
+    .file-desc { color: var(--color-text-muted); font-size: 0.8rem; }
+    .footer-copy { margin-top: 2rem; font-size: 0.8rem; color: var(--color-text-muted); }
 
     /* ===== SCROLL REVEAL ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+    .reveal { transition: opacity 0.5s ease, translate 0.5s ease; }
+    @media screen {
+      .reveal.wait { opacity: 0; translate: 0 18px; }
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 700px) {
+      :root { --pad: 20px; }
+      .logo { font-weight: 700; font-size: clamp(12px, 3.6vw, 0.8rem); letter-spacing: 0.02em; }
+      /* 狭い画面ではコインだけを見せる。文字は読み上げ用に残す */
+      .theme-btn { position: relative; width: 46px; padding: 0; }
+      .theme-label { position: absolute; inset: 0; overflow: hidden; opacity: 0; white-space: nowrap; }
+      .hero { padding: 4rem 0 3.5rem; }
+      .hero-desc { margin-bottom: 2.5rem; }
+      .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, max-content)); gap: 1.5rem 1rem; }
+      .stat-lbl { font-size: 0.75rem; white-space: nowrap; }
+      .section { padding: 4rem 0; }
+      .section-sub { margin-bottom: 2.75rem; }
+      .section-ghost { font-size: 5.5rem; }
       .shadow-grid, .anim-grid, .mnt-grid { grid-template-columns: 1fr; }
       .theme-cmp { grid-template-columns: 1fr; }
-      .hero-title { font-size: 3rem; }
-      .section-ghost { font-size: 5.5rem; }
-      .unfm-wrap { padding: 1.5rem; }
+      .tp { padding: 1.2rem; }
+      .anim-card { flex-direction: row; align-items: center; gap: 1rem; padding: 1rem; }
+      .anim-stage { width: 88px; flex-shrink: 0; }
+      .bp-box { padding: 1.2rem 0.9rem; }
+      .code { padding: 1rem; }
+      .unfm-wrap { padding: 1.5rem 1.1rem; }
+      .callout { padding: 1.1rem; }
+
+      /* 表は、行ごとに見出しと 2 つの説明を縦に積む */
+      .t-table, .t-table tbody, .t-table tr, .t-table tbody th, .t-table td { display: block; }
+      .t-table thead { display: none; }
+      .t-table th, .t-table td { padding: 0; border: none; }
+      .t-table tr { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+      .t-table tr:last-child { border-bottom: none; }
+      .t-table tbody th { font-size: 1rem; }
+      .t-table td { margin-top: 0.45rem; font-size: 0.95rem; }
+      .t-table td::before { content: attr(data-label); display: block; font-size: 0.8rem; color: var(--color-text-muted); }
     }
   </style>
 </head>
 <body>
 
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">本文へ</a>
+
   <!-- HEADER -->
   <header>
     <div class="header-inner">
       <div class="logo">Tailwind Design System</div>
-      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
-        <span id="themeIcon">&#9728;</span>
-        <span id="themeLabel">light</span>
+      <button class="theme-btn" id="themeBtn" type="button">
+        <span class="coin-box" aria-hidden="true">
+          <span class="coin-shadow"></span>
+          <span class="coin">
+            <span class="coin-face coin-sun"><svg class="ico"><use href="#i-sun"/></svg></span>
+            <span class="coin-face coin-moon"><svg class="ico"><use href="#i-moon"/></svg></span>
+          </span>
+        </span>
+        <span class="theme-label to-light">ライトモードへ</span>
+        <span class="theme-label to-dark">ダークモードへ</span>
       </button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- HERO -->
     <section class="hero">
@@ -733,30 +824,27 @@
           <span class="blue">Design</span><br>
           System
         </h1>
-        <p class="hero-desc">
-          最低限の標準化されたデザインへ、論理的でメンテナンス性の高いフロントエンド設計のための標準化ガイド。
-          標準化すべき要素と、あえて形式化しない領域を明確に整理します。
-        </p>
+        <p class="hero-desc">最低限だけを<wbr>標準化して、論理的で<wbr>メンテナンス性の<wbr>高い<wbr>フロントエンドを<wbr>作るための<wbr>ガイド。標準化すべき<wbr>要素と、あえて<wbr>形式化しない<wbr>領域を<wbr>明確に<wbr>整理します。</p>
         <div class="hero-stats">
           <div>
-            <div class="stat-num">9</div>
-            <div class="stat-lbl">color tokens</div>
+            <div class="stat-num">11</div>
+            <div class="stat-lbl">カラー</div>
           </div>
           <div>
             <div class="stat-num">3</div>
-            <div class="stat-lbl">animations</div>
+            <div class="stat-lbl">アニメーション</div>
           </div>
           <div>
             <div class="stat-num">2</div>
-            <div class="stat-lbl">shadows</div>
+            <div class="stat-lbl">シャドウ</div>
           </div>
           <div>
             <div class="stat-num">5</div>
-            <div class="stat-lbl">breakpoints</div>
+            <div class="stat-lbl">ブレークポイント</div>
           </div>
           <div>
             <div class="stat-num">3</div>
-            <div class="stat-lbl">font stacks</div>
+            <div class="stat-lbl">フォントスタック</div>
           </div>
         </div>
       </div>
@@ -767,107 +855,118 @@
     <!-- ======================== SECTION 01 ======================== -->
     <section class="section">
       <div class="wrap">
-        <div class="section-ghost">01</div>
+        <div class="section-ghost" aria-hidden="true">01</div>
         <div class="section-tag">section 01</div>
-        <h2 class="section-h">&#x6A19;&#x6E96;&#x5316;&#x3055;&#x308C;&#x305F;&#x9818;&#x57DF;</h2>
-        <p class="section-sub">
-          <code class="f-mono" style="font-size:0.8rem; color:var(--color-accent)">tailwind.config.js</code> と
-          <code class="f-mono" style="font-size:0.8rem; color:var(--color-accent)">global.css</code>
-          で定義された、プロジェクト全体の一貫性を担う要素群。これらが「デザインの文法」となります。
-        </p>
+        <h2 class="section-h">標準化された領域</h2>
+        <p class="section-sub"><code class="key">tailwind.config.js</code> と <code class="key">global.css</code> で<wbr>定義された、プロジェクト全体の<wbr>一貫性を<wbr>担う<wbr>要素群。これらが<wbr>「デザインの<wbr>文法」となります。</p>
 
         <!-- COLOR SYSTEM -->
         <div class="subsection reveal">
           <h3 class="sub-h">カラーシステム</h3>
-          <p class="sub-desc">
-            生の色名（<code class="f-mono" style="font-size:0.75rem">blue-500</code>）ではなく役割ベースのセマンティック名で定義。
-            CSS変数を介して Tailwind クラスと紐付けるため、デザイン変更は
-            <code class="f-mono" style="font-size:0.75rem">global.css</code> の変数一行だけで全体に伝播します。
-          </p>
+          <p class="sub-desc">生の<wbr>色名（<code>blue-500</code>）ではなく<wbr>役割ベースの<wbr>セマンティック名で<wbr>定義。CSS変数を<wbr>介して Tailwind クラスと<wbr>紐付けるため、デザイン変更は <code>global.css</code> の<wbr>変数一行だけで<wbr>全体に<wbr>伝播します。</p>
+          <p class="sub-desc">塗り・<wbr>線・<wbr>図形には <code>brand</code>、文字には <code>content</code> を<wbr>使います。<code>content</code> の<wbr>色は、<code>inverse</code> を<wbr>除き、どの <code>surface</code> に<wbr>載せても<wbr>読める<wbr>濃さ<wbr>（4.5:1 以上）です。右上の<wbr>ボタンで<wbr>ライトと<wbr>ダークを<wbr>切り替えると、下の<wbr>見本と<wbr>値も<wbr>変わります。</p>
 
-          <div class="color-group-lbl">brand — ブランドカラー</div>
+          <div class="color-group-lbl">brand — 塗り・線・図形のカラー</div>
           <div class="swatches">
             <div class="swatch">
-              <div class="swatch-chip" style="background:#3b82f6;"></div>
+              <div class="swatch-chip" style="background:var(--color-primary)"></div>
               <div class="sw-name">brand.primary</div>
-              <div class="sw-hex">#3b82f6</div>
+              <div class="sw-hex" data-token="--color-primary">#3b82f6</div>
               <div class="sw-var">--color-primary</div>
             </div>
             <div class="swatch">
-              <div class="swatch-chip" style="background:#64748b;"></div>
+              <div class="swatch-chip" style="background:var(--color-secondary)"></div>
               <div class="sw-name">brand.secondary</div>
-              <div class="sw-hex">#64748b</div>
+              <div class="sw-hex" data-token="--color-secondary">#64748b</div>
               <div class="sw-var">--color-secondary</div>
             </div>
             <div class="swatch">
-              <div class="swatch-chip" style="background:#f59e0b;"></div>
+              <div class="swatch-chip" style="background:var(--color-accent)"></div>
               <div class="sw-name">brand.accent</div>
-              <div class="sw-hex">#f59e0b</div>
+              <div class="sw-hex" data-token="--color-accent">#f59e0b</div>
               <div class="sw-var">--color-accent</div>
             </div>
           </div>
 
-          <div class="color-group-lbl">surface — 背景・面のカラー（ライトモード値）</div>
+          <div class="color-group-lbl">surface — 背景・面のカラー</div>
           <div class="swatches">
             <div class="swatch">
-              <div class="swatch-chip" style="background:#ffffff; border-color:#dde1e7;"></div>
+              <div class="swatch-chip" style="background:var(--color-bg-base)"></div>
               <div class="sw-name">surface.base</div>
-              <div class="sw-hex">#ffffff</div>
+              <div class="sw-hex" data-token="--color-bg-base">#0f172a</div>
               <div class="sw-var">--color-bg-base</div>
             </div>
             <div class="swatch">
-              <div class="swatch-chip" style="background:#f8fafc; border-color:#dde1e7;"></div>
+              <div class="swatch-chip" style="background:var(--color-bg-sunken)"></div>
               <div class="sw-name">surface.sunken</div>
-              <div class="sw-hex">#f8fafc</div>
+              <div class="sw-hex" data-token="--color-bg-sunken">#020617</div>
               <div class="sw-var">--color-bg-sunken</div>
             </div>
             <div class="swatch">
-              <div class="swatch-chip" style="background:#ffffff; border-color:#dde1e7;"></div>
+              <div class="swatch-chip" style="background:var(--color-bg-elevated)"></div>
               <div class="sw-name">surface.elevated</div>
-              <div class="sw-hex">#ffffff</div>
+              <div class="sw-hex" data-token="--color-bg-elevated">#1e293b</div>
               <div class="sw-var">--color-bg-elevated</div>
             </div>
           </div>
 
-          <div class="color-group-lbl">content — テキストカラー（ライトモード値）</div>
+          <div class="color-group-lbl">content — テキストカラー</div>
           <div class="swatches">
             <div class="swatch">
-              <div class="swatch-chip" style="background:#0f172a;"></div>
+              <div class="swatch-chip" style="background:var(--color-text-main)"></div>
               <div class="sw-name">content.main</div>
-              <div class="sw-hex">#0f172a</div>
+              <div class="sw-hex" data-token="--color-text-main">#f8fafc</div>
               <div class="sw-var">--color-text-main</div>
             </div>
             <div class="swatch">
-              <div class="swatch-chip" style="background:#64748b;"></div>
+              <div class="swatch-chip" style="background:var(--color-text-muted)"></div>
               <div class="sw-name">content.muted</div>
-              <div class="sw-hex">#64748b</div>
+              <div class="sw-hex" data-token="--color-text-muted">#94a3b8</div>
               <div class="sw-var">--color-text-muted</div>
             </div>
             <div class="swatch">
-              <div class="swatch-chip" style="background:#ffffff; border-color:#dde1e7;"></div>
+              <div class="swatch-chip" style="background:var(--color-text-inverse)"></div>
               <div class="sw-name">content.inverse</div>
-              <div class="sw-hex">#ffffff</div>
+              <div class="sw-hex" data-token="--color-text-inverse">#ffffff</div>
               <div class="sw-var">--color-text-inverse</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:var(--color-text-brand)"></div>
+              <div class="sw-name">content.brand</div>
+              <div class="sw-hex" data-token="--color-text-brand">#60a5fa</div>
+              <div class="sw-var">--color-text-brand</div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-chip" style="background:var(--color-text-accent)"></div>
+              <div class="sw-name">content.accent</div>
+              <div class="sw-hex" data-token="--color-text-accent">#f59e0b</div>
+              <div class="sw-var">--color-text-accent</div>
             </div>
           </div>
 
           <div class="theme-cmp">
             <div class="tp lp">
-              <div class="tp-label">☀ Light Mode &nbsp;:root</div>
+              <div class="tp-label"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>ライトモード<code>:root</code></div>
               <div class="tp-rows">
-                <div class="tp-bar" style="background:#f8fafc; color:#475569;">bg-base: #ffffff</div>
-                <div class="tp-bar" style="background:#f1f5f9; color:#475569;">bg-sunken: #f8fafc</div>
-                <div class="tp-bar" style="background:#0f172a; color:#f8fafc;">text-main: #0f172a</div>
-                <div class="tp-bar" style="background:#64748b; color:#f8fafc;">text-muted: #64748b</div>
+                <div class="tp-bar" style="background:#ffffff; color:#0f172a;">bg-base: #ffffff</div>
+                <div class="tp-bar" style="background:#f8fafc; color:#0f172a;">bg-sunken: #f8fafc</div>
+                <div class="tp-bar" style="background:#ffffff; color:#0f172a;">bg-elevated: #ffffff</div>
+                <div class="tp-bar" style="background:#0f172a; color:#ffffff;">text-main: #0f172a</div>
+                <div class="tp-bar" style="background:#64748b; color:#ffffff;">text-muted: #64748b</div>
+                <div class="tp-bar" style="background:#2563eb; color:#ffffff;">text-brand: #2563eb</div>
+                <div class="tp-bar" style="background:#b45309; color:#ffffff;">text-accent: #b45309</div>
               </div>
             </div>
             <div class="tp dp">
-              <div class="tp-label">☾ Dark Mode &nbsp;.dark</div>
+              <div class="tp-label"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>ダークモード<code>.dark</code></div>
               <div class="tp-rows">
-                <div class="tp-bar" style="background:#0f172a; color:#94a3b8;">bg-base: #0f172a</div>
-                <div class="tp-bar" style="background:#020617; color:#94a3b8;">bg-sunken: #020617</div>
+                <div class="tp-bar" style="background:#0f172a; color:#f8fafc;">bg-base: #0f172a</div>
+                <div class="tp-bar" style="background:#020617; color:#f8fafc;">bg-sunken: #020617</div>
+                <div class="tp-bar" style="background:#1e293b; color:#f8fafc;">bg-elevated: #1e293b</div>
                 <div class="tp-bar" style="background:#f8fafc; color:#0f172a;">text-main: #f8fafc</div>
-                <div class="tp-bar" style="background:#94a3b8; color:#020617;">text-muted: #94a3b8</div>
+                <div class="tp-bar" style="background:#94a3b8; color:#0f172a;">text-muted: #94a3b8</div>
+                <div class="tp-bar" style="background:#60a5fa; color:#0f172a;">text-brand: #60a5fa</div>
+                <div class="tp-bar" style="background:#f59e0b; color:#0f172a;">text-accent: #f59e0b</div>
               </div>
             </div>
           </div>
@@ -876,13 +975,7 @@
         <!-- TYPOGRAPHY -->
         <div class="subsection reveal">
           <h3 class="sub-h">タイポグラフィ</h3>
-          <p class="sub-desc">
-            日英混在の現実を考慮した3段階のフォントスタック。
-            <code class="f-mono" style="font-size:0.75rem; color:var(--color-accent)">font-sans</code> /
-            <code class="f-mono" style="font-size:0.75rem; color:var(--color-accent)">font-mono</code> /
-            <code class="f-mono" style="font-size:0.75rem; color:var(--color-accent)">font-display</code>
-            で用途を使い分けます。<code class="f-mono" style="font-size:0.75rem">display</code> スロットは強いテーマデザイン用の差し替え口です。
-          </p>
+          <p class="sub-desc">日英混在の<wbr>現実を<wbr>考慮した<wbr>3段階の<wbr>フォントスタック。<code class="key">font-sans</code> / <code class="key">font-mono</code> / <code class="key">font-display</code> で<wbr>用途を<wbr>使い分けます。<code>display</code> スロットは<wbr>強い<wbr>テーマデザイン用の<wbr>差し替え<wbr>口です。</p>
 
           <div class="font-block">
             <div class="font-header">
@@ -890,16 +983,14 @@
               <span class="font-stack">"Inter", "Hiragino Sans", "Noto Sans JP", sans-serif</span>
             </div>
             <div class="font-preview">
-              <div class="fp-sans">The quick brown fox.
-                <span style="font-size:0.95rem; opacity:0.7;">日本語と English の混在テキスト。漢字・ひらがな・カタカナ全対応。</span>
-              </div>
+              <div class="fp-sans">The quick brown fox. <span>日本語と English の混在テキスト。漢字・ひらがな・カタカナ全対応。</span></div>
             </div>
           </div>
 
           <div class="font-block">
             <div class="font-header">
               <span class="font-key">font-mono</span>
-              <span class="font-stack">"JetBrains Mono", monospace</span>
+              <span class="font-stack">"JetBrains Mono", "Noto Sans JP", monospace</span>
             </div>
             <div class="font-preview">
               <div class="fp-mono">const config = { darkMode: 'class', theme: { extend: {} } }</div>
@@ -912,7 +1003,7 @@
               <span class="font-stack">"YourCustomFont", cursive — カスタムスロット（未指定）</span>
             </div>
             <div class="font-preview">
-              <div class="fp-display">手書き・装飾・テーマフォントをここに差し込む</div>
+              <div class="fp-display"><span class="ph">手書き・装飾・</span><span class="ph">テーマフォントを</span><span class="ph">ここに差し込む</span></div>
             </div>
           </div>
         </div>
@@ -920,22 +1011,20 @@
         <!-- SHADOWS -->
         <div class="subsection reveal">
           <h3 class="sub-h">シャドウ</h3>
-          <p class="sub-desc">
-            モダンデザインの「浮き感」を表現する2段階のシャドウ定義。
-            ダークモード時は自動的に強度が変わります（右上のトグルで確認できます）。
-          </p>
+          <p class="sub-desc">モダンデザインの<wbr>「浮き<wbr>感」を<wbr>表現する<wbr>2段階の<wbr>シャドウ定義。ダークモード時は<wbr>自動的に<wbr>強度が<wbr>変わります<wbr>（右上の<wbr>ボタンで<wbr>確認できます）。</p>
           <div class="shadow-grid">
             <div class="shadow-card s-soft">
               <div class="sh-tag">shadow-soft</div>
               <div class="sh-name">ソフトシャドウ</div>
-              <div class="sh-val">0 4px 20px -2px rgba(0,0,0,0.05)</div>
-              <div class="sh-note">カード・インプット・サブ要素。主張しない浮き感。</div>
+              <div class="sh-val" data-token="--shadow-soft">0 4px 20px -2px rgb(0 0 0 / 0.4)</div>
+              <div class="sh-note"><span class="ph">カード・インプット・サブ要素。</span><span class="ph">主張しない浮き感。</span></div>
             </div>
             <div class="shadow-card s-elevated">
               <div class="sh-tag">shadow-elevated</div>
               <div class="sh-name">エレベーテッド</div>
-              <div class="sh-val">0 20px 25px -5px rgba(0,0,0,0.1),<br>0 10px 10px -5px rgba(0,0,0,0.04)</div>
-              <div class="sh-note">モーダル・ドロップダウン・CTA ボタン。</div>
+              <div class="sh-val" data-token="--shadow-elevated">0 20px 25px -5px rgb(0 0 0 / 0.6),
+0 10px 10px -5px rgb(0 0 0 / 0.3)</div>
+              <div class="sh-note"><span class="ph">モーダル・ドロップダウン・</span><span class="ph">CTA ボタン。</span></div>
             </div>
           </div>
         </div>
@@ -943,37 +1032,33 @@
         <!-- ANIMATIONS -->
         <div class="subsection reveal">
           <h3 class="sub-h">アニメーション</h3>
-          <p class="sub-desc">
-            サイトの「性格」を決めるコアアニメーション3種。ループ再生で動きを確認できます。
-            汎用的なものを <code class="f-mono" style="font-size:0.75rem">config</code> に登録し、
-            クラス名 <code class="f-mono" style="font-size:0.75rem">animate-fade-in</code> 等で使用します。
-          </p>
+          <p class="sub-desc">サイトの<wbr>「性格」を<wbr>決める<wbr>コアアニメーション3種。ループ再生で<wbr>動きを<wbr>確認できます<span class="only-calm">（動きを<wbr>減らす<wbr>設定になっているので、いまは<wbr>止めて<wbr>見せています）</span>。汎用的なものを <code>config</code> に<wbr>登録し、クラス名 <code>animate-fade-in</code> 等で<wbr>使用します。</p>
           <div class="anim-grid">
             <div class="anim-card">
-              <div class="anim-stage">
+              <div class="anim-stage" aria-hidden="true">
                 <div class="anim-el el-fade"></div>
               </div>
               <div>
                 <div class="anim-name">animate-fade-in</div>
-                <div class="anim-timing">0.3s · ease-out</div>
+                <div class="anim-timing">0.3s<br>ease-out</div>
               </div>
             </div>
             <div class="anim-card">
-              <div class="anim-stage">
+              <div class="anim-stage" aria-hidden="true">
                 <div class="anim-el el-slide"></div>
               </div>
               <div>
                 <div class="anim-name">animate-slide-up</div>
-                <div class="anim-timing">0.4s · cubic-bezier(0.16, 1, 0.3, 1)</div>
+                <div class="anim-timing">0.4s<br>cubic-bezier(.16,1,.3,1)</div>
               </div>
             </div>
             <div class="anim-card">
-              <div class="anim-stage">
+              <div class="anim-stage" aria-hidden="true">
                 <div class="el-blob"></div>
               </div>
               <div>
                 <div class="anim-name">animate-blob</div>
-                <div class="anim-timing">7s · infinite · border-radius morph</div>
+                <div class="anim-timing">7s · infinite<br>border-radius が変わる</div>
               </div>
             </div>
           </div>
@@ -982,12 +1067,9 @@
         <!-- BREAKPOINTS -->
         <div class="subsection reveal">
           <h3 class="sub-h">ブレークポイント</h3>
-          <p class="sub-desc">
-            モバイルファースト設計。<code class="f-mono" style="font-size:0.75rem">sm:</code> から始め、
-            大きな画面に向けてスタイルを上書きしていくアプローチ。Tailwind の標準値を継承しています。
-          </p>
+          <p class="sub-desc">モバイルファースト設計。何も<wbr>付けない<wbr>スタイルを<wbr>土台に、<code>sm:</code> から<wbr>順に、大きな<wbr>画面に<wbr>向けて<wbr>スタイルを<wbr>上書きしていく<wbr>アプローチ。Tailwind の<wbr>標準値を<wbr>継承しています。</p>
           <div class="bp-box">
-            <div class="bp-ruler">
+            <div class="bp-ruler" aria-hidden="true">
               <div class="bp-bar sm"></div>
               <div class="bp-bar md"></div>
               <div class="bp-bar lg"></div>
@@ -1007,26 +1089,23 @@
         <!-- DARK MODE -->
         <div class="subsection reveal">
           <h3 class="sub-h">ダークモード戦略</h3>
-          <p class="sub-desc">
-            <code class="f-mono" style="font-size:0.75rem">darkMode: 'class'</code> を採用。
-            JavaScript から <code class="f-mono" style="font-size:0.75rem">html</code> 要素に
-            <code class="f-mono" style="font-size:0.75rem">.dark</code> を付け外しするだけで全体が切り替わります。
-          </p>
-          <div class="code">
-<span class="t-cmt">// tailwind.config.js</span>
+          <p class="sub-desc"><code>darkMode: 'class'</code> を<wbr>採用。JavaScript から <code>html</code> 要素に <code>.dark</code> を<wbr>付け<wbr>外しするだけで<wbr>全体が<wbr>切り<wbr>替わります。</p>
+          <pre class="code"><code><span class="t-cmt">// tailwind.config.js</span>
 <span class="t-prop">darkMode</span>: <span class="t-str">'class'</span>,
 
-<span class="t-cmt">// global.css — 変数の上書きのみでテーマ切り替えが完結</span>
+<span class="t-cmt">/* global.css — 変数の上書きのみでテーマ切り替えが完結 */</span>
 <span class="t-cls">.dark</span> {
-  --color-bg-base:   <span class="t-str">#0f172a</span>;
-  --color-bg-sunken: <span class="t-str">#020617</span>;
-  --color-text-main: <span class="t-str">#f8fafc</span>;
-  --color-text-muted:<span class="t-str"> #94a3b8</span>;
+  --color-bg-base:     <span class="t-str">#0f172a</span>;
+  --color-bg-sunken:   <span class="t-str">#020617</span>;
+  --color-bg-elevated: <span class="t-str">#1e293b</span>;
+  --color-text-main:   <span class="t-str">#f8fafc</span>;
+  --color-text-muted:  <span class="t-str">#94a3b8</span>;
+  --color-text-brand:  <span class="t-str">#60a5fa</span>;
+  --color-text-accent: <span class="t-str">#f59e0b</span>;
 }
 
 <span class="t-cmt">// JS — クラスの付け外しだけでOK</span>
-document.documentElement.classList.toggle(<span class="t-str">'dark'</span>);
-          </div>
+document.documentElement<wbr>.classList.toggle(<span class="t-str">'dark'</span>);</code></pre>
         </div>
 
       </div>
@@ -1037,108 +1116,83 @@ document.documentElement.classList.toggle(<span class="t-str">'dark'</span>);
     <!-- ======================== SECTION 02 ======================== -->
     <section class="section">
       <div class="wrap">
-        <div class="section-ghost">02</div>
+        <div class="section-ghost" aria-hidden="true">02</div>
         <div class="section-tag">section 02</div>
         <h2 class="section-h">意図的に<br>形式化しない領域</h2>
-        <p class="section-sub">
-          すべてを <code class="f-mono" style="font-size:0.8rem; color:var(--color-accent)">config</code>
-          に詰め込むとファイルが肥大化し、柔軟性が失われます。
-          以下の要素は「その場のコード」で書くべき領域として意図的に残しています。形式化しないことが表現力を守ります。
-        </p>
+        <p class="section-sub">すべてを <code class="key">config</code> に<wbr>詰め込むと<wbr>ファイルが<wbr>肥大化し、柔軟性が<wbr>失われます。以下の<wbr>要素は<wbr>「その<wbr>場の<wbr>コード」で<wbr>書くべき<wbr>領域として<wbr>意図的に<wbr>残しています。形式化しないことが<wbr>表現力を<wbr>守ります。</p>
 
         <div class="unfm-wrap reveal">
 
           <div class="unfm-item">
-            <div class="unfm-h">
-              一過性のレイアウト調整
+            <div class="unfm-head">
+              <h3 class="unfm-h">一過性のレイアウト調整</h3>
               <span class="badge">任意値で記述</span>
             </div>
-            <p class="unfm-text">
-              特定の場所だけで必要な微調整。Tailwind の任意値（Arbitrary Values）構文でその場に書きます。
-              config に登録すると、再利用されない値でファイルが汚れるうえ、他のパーツにも波及するリスクがあります。
-            </p>
-            <div class="code">
-<span class="t-cmt">&lt;!-- その場で書く ✓ --&gt;</span>
+            <p class="unfm-text">特定の<wbr>場所だけで<wbr>必要な<wbr>微調整。Tailwind の<wbr>任意値（Arbitrary Values）<wbr>構文でその<wbr>場に<wbr>書きます。config に<wbr>登録すると、再利用されない<wbr>値で<wbr>ファイルが<wbr>汚れるうえ、他の<wbr>パーツにも<wbr>波及する<wbr>リスクがあります。</p>
+            <pre class="code"><code><span class="t-cmt">&lt;!-- その場で書く ✓ --&gt;</span>
 &lt;div class=<span class="t-str">"top-[13px] left-[5%] w-[calc(100%-2rem)]"</span>&gt;
 &lt;div class=<span class="t-str">"mt-[3px] gap-[7px] translate-x-[2px]"</span>&gt;
 
 <span class="t-cmt">&lt;!-- config に追加しない ✗ --&gt;</span>
-<span class="t-cmt">// 一回しか使わない spacing をグローバル定義しない</span>
-            </div>
+<span class="t-cmt">// 一回しか使わない spacing をグローバル定義しない</span></code></pre>
           </div>
 
           <div class="unfm-item">
-            <div class="unfm-h">
-              複雑なグラデーション
+            <div class="unfm-head">
+              <h3 class="unfm-h">複雑なグラデーション</h3>
               <span class="badge">インラインまたはユーティリティ組み合わせ</span>
             </div>
-            <p class="unfm-text">
-              方向・色数・透明度が複雑に組み合わさるグラデーションは、ユーティリティの直接組み合わせか
-              インラインスタイルの方が直感的です。セマンティクスよりビジュアルの正確さが優先されます。
-            </p>
-            <div class="code">
-<span class="t-cmt">&lt;!-- ユーティリティ組み合わせ ✓ --&gt;</span>
+            <p class="unfm-text">方向・<wbr>色数・<wbr>透明度が<wbr>複雑に<wbr>組み<wbr>合わさる<wbr>グラデーションは、ユーティリティの<wbr>直接組み合わせか<wbr>インラインスタイルの<wbr>方が<wbr>直感的です。セマンティクスより<wbr>ビジュアルの<wbr>正確さが<wbr>優先されます。</p>
+            <pre class="code"><code><span class="t-cmt">&lt;!-- ユーティリティ組み合わせ ✓ --&gt;</span>
 &lt;div class=<span class="t-str">"bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-transparent"</span>&gt;
 
 <span class="t-cmt">&lt;!-- 複雑な場合はインラインスタイル ✓ --&gt;</span>
-&lt;div style=<span class="t-str">"background: radial-gradient(circle at 30% 40%, #3b82f620, transparent 60%)"</span>&gt;
-            </div>
+&lt;div style=<span class="t-str">"background: radial-gradient(circle at 30% 40%, #3b82f620, transparent 60%)"</span>&gt;</code></pre>
           </div>
 
           <div class="unfm-item">
-            <div class="unfm-h">
-              特定ページ専用の装飾
+            <div class="unfm-head">
+              <h3 class="unfm-h">特定ページ専用の装飾</h3>
               <span class="badge">コンポーネント内で完結</span>
             </div>
-            <p class="unfm-text">
-              キャンペーンバナー・LP のヒーロー装飾・期間限定プロモーション要素など、全体で使い回さないパーツは
-              標準化の対象外です。必要な場所にそのまま書き、デザインシステムを汚染しません。
-            </p>
+            <p class="unfm-text">キャンペーンバナー・<wbr>LP の<wbr>ヒーロー装飾・<wbr>期間限定プロモーション要素など、全体で<wbr>使い<wbr>回さない<wbr>パーツは<wbr>標準化の<wbr>対象外です。必要な<wbr>場所にそのまま<wbr>書き、デザインシステムを<wbr>汚染しません。</p>
           </div>
 
           <div class="unfm-item">
-            <div class="unfm-h">
-              強い世界観を持つテーマデザイン
+            <div class="unfm-head">
+              <h3 class="unfm-h"><span class="ph">強い世界観を持つ</span><span class="ph">テーマデザイン</span></h3>
               <span class="badge">テーマ専用の追加実装</span>
             </div>
-            <p class="unfm-text">
-              Tailwind は「道具箱」であり「作風」ではありません。手書き風・コミック風などの世界観は
-              Tailwind 単体では実現できず、別途追加実装が必要です。
-            </p>
+            <p class="unfm-text">Tailwind は<wbr>「道具箱」であり<wbr>「作風」ではありません。手書き<wbr>風・<wbr>コミック風などの<wbr>世界観は Tailwind 単体では<wbr>実現できず、別途追加実装が<wbr>必要です。</p>
             <table class="t-table">
               <thead>
                 <tr>
-                  <th>テーマ</th>
-                  <th>Tailwind だけでは無理な部分</th>
-                  <th>実装アプローチ</th>
+                  <th scope="col">テーマ</th>
+                  <th scope="col">Tailwind だけでは無理な部分</th>
+                  <th scope="col">実装アプローチ</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>手書き風</td>
-                  <td>完全に不規則な境界線・ガタガタした線</td>
-                  <td>SVG フィルター + 歪んだ borderRadius の多用</td>
+                  <th scope="row">手書き風</th>
+                  <td data-label="Tailwind だけでは無理な部分">完全に<wbr>不規則な<wbr>境界線・<wbr>ガタガタした<wbr>線</td>
+                  <td data-label="実装アプローチ">SVG フィルター + 歪んだ<wbr>borderRadius&nbsp;の多用</td>
                 </tr>
                 <tr>
-                  <td>コミック風</td>
-                  <td>極太の枠線・二重オフセット影・スクリーントーン背景</td>
-                  <td>box-shadow の多重定義 + カスタム背景画像</td>
+                  <th scope="row">コミック風</th>
+                  <td data-label="Tailwind だけでは無理な部分">極太の<wbr>枠線・<wbr>二重オフセット影・<wbr>スクリーントーン背景</td>
+                  <td data-label="実装アプローチ">box-shadow の<wbr>多重定義 + カスタム背景画像</td>
                 </tr>
                 <tr>
-                  <td>共通</td>
-                  <td>独特なフォント（世界観の7割を決める）</td>
-                  <td>Google Fonts から font-display として読み込み Config で紐付け</td>
+                  <th scope="row">共通</th>
+                  <td data-label="Tailwind だけでは無理な部分">独特な<wbr>フォント（世界観の<wbr>大半を<wbr>決める）</td>
+                  <td data-label="実装アプローチ">Google Fonts から font-display として<wbr>読み込み Config で<wbr>紐付け</td>
                 </tr>
               </tbody>
             </table>
             <div class="callout">
-              <p>
-                <strong class="a">なぜ形式化しないか：</strong>
-                手書き風の美しさは「不規則であること」が源泉です。config で「標準の角丸」として定義すると、
-                すべてのパーツが同じ歪み方になり、デジタルで不自然な印象になります。<br><br>
-                <strong class="b">推奨アプローチ：</strong>
-                「土台はモダンな Tailwind 設定で作りつつ、テーマパーツだけを自由に書き込む」スタイルが最も表現力が高くなります。
-              </p>
+              <p><strong class="a">なぜ<wbr>形式化しないか</strong>手書き<wbr>風の<wbr>美しさは<wbr>「不規則であること」が<wbr>源泉です。config で<wbr>「標準の<wbr>角丸」として<wbr>定義すると、すべての<wbr>パーツが<wbr>同じ<wbr>歪み<wbr>方になり、デジタルで<wbr>不自然な<wbr>印象になります。</p>
+              <p><strong class="b">推奨アプローチ</strong>「土台は<wbr>モダンな Tailwind 設定で<wbr>作りつつ、テーマパーツだけを<wbr>自由に<wbr>書き込む」<wbr>スタイルが<wbr>最も<wbr>表現力が<wbr>高くなります。</p>
             </div>
           </div>
 
@@ -1151,32 +1205,29 @@ document.documentElement.classList.toggle(<span class="t-str">'dark'</span>);
     <!-- ======================== SECTION 03 ======================== -->
     <section class="section">
       <div class="wrap">
-        <div class="section-ghost">03</div>
+        <div class="section-ghost" aria-hidden="true">03</div>
         <div class="section-tag">section 03</div>
         <h2 class="section-h">メンテナンスの指針</h2>
-        <p class="section-sub">
-          「何を変えたい時に、どこを触るか」を3つのルールで整理します。
-          このシステムに沿って運用すれば、変更の影響範囲が常に予測可能になります。
-        </p>
+        <p class="section-sub">「何を<wbr>変えたい<wbr>時に、どこを<wbr>触るか」を<wbr>3つの<wbr>ルールで<wbr>整理します。この<wbr>システムに<wbr>沿って<wbr>運用すれば、変更の<wbr>影響範囲が<wbr>常に<wbr>予測可能になります。</p>
 
         <div class="mnt-grid reveal">
           <div class="mnt-card">
             <div class="mnt-num">01</div>
-            <div class="mnt-trigger">色を変えたい</div>
-            <div class="mnt-action">CSS変数の値を書き換えるだけで、全コンポーネントに伝播します。コンポーネントを一つ一つ直す必要はありません。</div>
+            <h3 class="mnt-trigger">色を変えたい</h3>
+            <p class="mnt-action">CSS変数の<wbr>値を<wbr>書き換えるだけで、全コンポーネントに<wbr>伝播します。コンポーネントを<wbr>一つ一つ<wbr>直す<wbr>必要はありません。</p>
             <span class="mnt-file">global.css</span>
           </div>
           <div class="mnt-card">
             <div class="mnt-num">02</div>
-            <div class="mnt-trigger">新しいフォントを追加したい</div>
-            <div class="mnt-action">fontFamily オブジェクトにキーを追加するだけでクラス名が自動生成され、<code class="f-mono" style="font-size:0.68rem">font-*</code> として使えます。</div>
+            <h3 class="mnt-trigger"><span class="ph">新しい</span><span class="ph">フォントを</span><span class="ph">追加したい</span></h3>
+            <p class="mnt-action">fontFamily オブジェクトに<wbr>キーを<wbr>追加するだけで<wbr>クラス名が<wbr>自動生成され、<code>font-*</code> として<wbr>使えます。</p>
             <span class="mnt-file">tailwind.config.js</span>
           </div>
           <div class="mnt-card">
             <div class="mnt-num">03</div>
-            <div class="mnt-trigger">新しいアニメーションを作りたい</div>
-            <div class="mnt-action">汎用的なら config へ登録。その場限りなら <code class="f-mono" style="font-size:0.68rem">animate-[...]</code> でインライン記述します。</div>
-            <span class="mnt-file">config or HTML</span>
+            <h3 class="mnt-trigger"><span class="ph">新しい</span><span class="ph">アニメーションを</span><span class="ph">作りたい</span></h3>
+            <p class="mnt-action">汎用的なら config へ<wbr>登録。その<wbr>場限りなら <code>animate-[...]</code> で<wbr>インライン記述します。</p>
+            <span class="mnt-file">config か HTML</span>
           </div>
         </div>
 
@@ -1188,41 +1239,53 @@ document.documentElement.classList.toggle(<span class="t-str">'dark'</span>);
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <div>
-        <div class="fh">ファイル構成</div>
-        <ul class="file-list">
-          <li>
-            example/tailwind.config.js
-            <span class="file-desc">— テーマ定義（色・フォント・アニメーション・ブレークポイント）</span>
-          </li>
-          <li>
-            example/global.css
-            <span class="file-desc">— CSS変数の実値（ライト／ダークモード対応）</span>
-          </li>
-          <li>
-            index.html
-            <span class="file-desc">— このリファレンスページ</span>
-          </li>
-        </ul>
-      </div>
-      <div class="footer-copy">
-        Tailwind Design System<br>
-        <span style="font-size:0.6rem; opacity:0.45;">最低限の標準化がされたデザインのために</span>
-      </div>
+      <div class="fh">ファイル構成</div>
+      <ul class="file-list">
+        <li><a href="https://github.com/torifo/tailwind-jp-blueprint/blob/main/example/tailwind.config.js">example/tailwind.config.js</a><span class="file-desc">テーマ定義（色・<wbr>フォント・<wbr>アニメーション・<wbr>ブレークポイント）</span></li>
+        <li><a href="https://github.com/torifo/tailwind-jp-blueprint/blob/main/example/global.css">example/global.css</a><span class="file-desc">CSS変数の<wbr>実値（ライト／<wbr>ダークモード対応）</span></li>
+        <li><span class="file">index.html</span><span class="file-desc">この<wbr>リファレンスページ</span></li>
+      </ul>
+      <div class="footer-copy">Tailwind Design System<br>最低限の標準化がされたデザインのために</div>
     </div>
   </footer>
 
   <script>
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      document.getElementById('themeIcon').textContent  = isDark ? '☀' : '☽';
-      document.getElementById('themeLabel').textContent = isDark ? 'light' : 'dark';
-    }
+    const root = document.documentElement;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    // 見本の値は、いま効いている CSS 変数から読む
+    function showTokens() {
+      const now = getComputedStyle(root);
+      const value = (name) => now.getPropertyValue(name).trim();
+      for (const el of document.querySelectorAll('[data-token]')) el.textContent = value(el.dataset.token);
+      document.querySelector('meta[name="theme-color"]').content = value('--color-bg-base');
+    }
+    showTokens();
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const side = root.classList.toggle('dark') ? 0 : 180; // 太陽の面 0 度、月の面 180 度
+      showTokens();
+      if (calm) return;
+      const from = side - 540;
+      document.querySelector('.coin').animate([
+        { transform: `translateY(0) rotateY(${from}deg)`, easing: 'cubic-bezier(.2,.6,.4,1)' },
+        { transform: `translateY(-18px) rotateY(${from + 270}deg)`, easing: 'cubic-bezier(.6,0,.8,.4)' },
+        { transform: `translateY(0) rotateY(${side}deg)`, offset: 0.82 },
+        { transform: `translateY(-3px) rotateY(${side}deg)`, offset: 0.91 },
+        { transform: `translateY(0) rotateY(${side}deg)` },
+      ], 620);
+      document.querySelector('.coin-shadow').animate([{ scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4 }, { scale: 1, opacity: 1, offset: 0.82 }, { scale: 1, opacity: 1 }], 620);
+    });
+
+    // 画面より下にある節だけを隠し、近づいたら出す（スクリプトが動かないときは最初から見える）
+    if (!calm) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+      }, { rootMargin: '100000px 0px -8% 0px' });
+      for (const el of document.querySelectorAll('.reveal')) {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); }
+      }
+    }
   </script>
 
 </body>

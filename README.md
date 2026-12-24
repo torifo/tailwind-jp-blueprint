@@ -14,16 +14,11 @@ Tailwind CSS は強力なユーティリティファーストフレームワー�
 
 ### npx（推奨）
 
-Node.js 18 以上があればインストール不要で即実行できます。
+Node.js 18 以上があればインストール不要で即実行できます（npm には未公開なので、GitHub から直接実行します）。
 
 ```sh
-npx tailwind-jp-blueprint
+npx github:torifo/tailwind-jp-blueprint
 ```
-
-> npm 未公開の場合は GitHub から直接実行できます:
-> ```sh
-> npx github:torifo/tailwind-jp-blueprint
-> ```
 
 ### curl
 
@@ -50,6 +45,15 @@ curl -O https://raw.githubusercontent.com/torifo/tailwind-jp-blueprint/main/exam
 git clone --depth 1 --filter=blob:none --sparse https://github.com/torifo/tailwind-jp-blueprint
 cd tailwind-jp-blueprint && git sparse-checkout set example
 ```
+
+### Tailwind を読み込む行
+
+`global.css` を新しく作ったときは、先頭のコメントにある読み込みの行を、使っている Tailwind の版に合わせてコメントの外に出します（出すまで Tailwind のクラスは効きません）。読み込みの行がもうある CSS に追記したときは、何もしなくて大丈夫です。
+
+| 版 | コメントの外に出す行 |
+| :--- | :--- |
+| v3 | `@tailwind base;` `@tailwind components;` `@tailwind utilities;` |
+| v4 | `@import "tailwindcss";` `@config "./tailwind.config.js";`（`@config` には、この CSS から見た場所を書く） |
 
 ---
 
@@ -82,11 +86,11 @@ index.html               # インタラクティブなリファレンスペー�
 
 CSS変数の実値を集約する「定義値ファイル」。`:root` にライトモードの値、`.dark` にダークモードの値を記述します。色を変えたい場合はここだけ編集すれば全体に反映されます。
 
-また、日本語テキストの禁則処理・折り返し・フォントレンダリングなど、`@layer base` で設定すべきグローバルな HTML/要素スタイルもここで管理します。
+また、日本語テキストの禁則処理・折り返し・フォントレンダリング・キーボードで選んだ所の枠・動きを減らす設定など、`@layer base` で設定すべきグローバルな HTML/要素スタイルもここで管理します。
 
 ### `index.html`
 
-このデザインシステム自体を題材にしたリファレンスページ。カラートークン・フォント・シャドウ・アニメーションをすべてライブで確認でき、「標準化された領域」と「意図的に形式化しない領域」の全体像を把握できます。
+このデザインシステム自体を題材にしたリファレンスページ。配っている `example/global.css` をそのまま読み込んでいます。カラートークン・フォント・シャドウ・アニメーションをすべてライブで確認でき、「標準化された領域」と「意図的に形式化しない領域」の全体像を把握できます。
 
 ---
 
@@ -115,9 +119,13 @@ colors: {
     main:    'var(--color-text-main)',    // メイン文字色
     muted:   'var(--color-text-muted)',  // 補助文字色
     inverse: 'var(--color-text-inverse)', // 反転文字色
+    brand:   'var(--color-text-brand)',   // 文字にするときのメインカラー
+    accent:  'var(--color-text-accent)',  // 文字にするときのアクセント
   },
 },
 ```
+
+塗り・線・図形には `brand`、文字には `content` を使います。`content` の色は、`inverse` を除き、どの `surface` に載せても読める濃さ（4.5:1 以上）です。
 
 CSS変数の実値は `global.css` に集約されており、変数一行を変えるだけで全コンポーネントに反映されます。
 
@@ -125,8 +133,11 @@ CSS変数の実値は `global.css` に集約されており、変数一行を変
 | :--- | :--- | :--- |
 | `--color-bg-base` | `#ffffff` | `#0f172a` |
 | `--color-bg-sunken` | `#f8fafc` | `#020617` |
+| `--color-bg-elevated` | `#ffffff` | `#1e293b` |
 | `--color-text-main` | `#0f172a` | `#f8fafc` |
 | `--color-text-muted` | `#64748b` | `#94a3b8` |
+| `--color-text-brand` | `#2563eb` | `#60a5fa` |
+| `--color-text-accent` | `#b45309` | `#f59e0b` |
 
 ### B. タイポグラフィ
 
@@ -142,7 +153,7 @@ CSS変数の実値は `global.css` に集約されており、変数一行を変
 
 ### C. シャドウ
 
-モダンデザインの「浮き感」を表現する2段階のシャドウです。
+モダンデザインの「浮き感」を表現する2段階のシャドウです。強さは `global.css` の `--shadow-soft`・`--shadow-elevated` で、ライトとダークに別の値を持たせています。
 
 | クラス名 | 用途 |
 | :--- | :--- |
@@ -178,6 +189,8 @@ Tailwind 標準値をそのまま採用。モバイルファースト設計を�
 ```js
 document.documentElement.classList.toggle('dark');
 ```
+
+文字の大きさ・濃さ、押す場所の広さ、動きの長さの下限は、[`SKILL.md`](SKILL.md) の「下限の決まり」にあります。
 
 ---
 

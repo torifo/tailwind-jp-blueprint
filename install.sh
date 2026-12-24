@@ -30,6 +30,7 @@ if [ -f "$CSS_DEST" ]; then
 else
   curl -fsSL "$BASE/global.css" -o "$CSS_DEST"
   echo "✓  $CSS_DEST を作成しました"
+  echo "   次に、$CSS_DEST の先頭にある読み込みの行（v3 用か v4 用）をコメントの外に出してください"
 fi
 
 echo ""

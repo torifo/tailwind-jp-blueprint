@@ -57,13 +57,14 @@ const cssSrc    = join(TEMPLATES, 'global.css');
 const { dir: cssDir, file: cssFile } = detectCss();
 const cssDest   = join(CWD, cssDir, cssFile);
 const cssLabel  = cssDir === '.' ? cssFile : `${cssDir}/${cssFile}`;
+const NEXT      = `   次に、${cssLabel} の先頭にある読み込みの行（v3 用か v4 用）をコメントの外に出してください`;
 
 if (existsSync(cssDest)) {
   console.log(`${Y}⚠${R}  ${cssLabel} が既に存在します`);
   const ans = (await ask(`   ${D}[o] 上書き  [a] 末尾に追記  [s] スキップ${R}  → `)).trim();
   if (ans === 'o') {
     copyFileSync(cssSrc, cssDest);
-    console.log(`${G}✓${R}  ${cssLabel} を上書きしました\n`);
+    console.log(`${G}✓${R}  ${cssLabel} を上書きしました\n${NEXT}`);
   } else if (ans === 'a') {
     const existing  = readFileSync(cssDest, 'utf8');
     const addition  = readFileSync(cssSrc,  'utf8');
@@ -76,7 +77,7 @@ if (existsSync(cssDest)) {
   const destDir = join(CWD, cssDir);
   if (!existsSync(destDir)) mkdirSync(destDir, { recursive: true });
   copyFileSync(cssSrc, cssDest);
-  console.log(`${G}✓${R}  ${cssLabel} を作成しました`);
+  console.log(`${G}✓${R}  ${cssLabel} を作成しました\n${NEXT}`);
 }
 
 console.log(`\n${D}リファレンス → ${C}https://torifo.github.io/tailwind-jp-blueprint/${R}\n`);
